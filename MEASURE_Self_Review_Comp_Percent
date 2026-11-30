@@ -1,0 +1,19 @@
+Self Review Completed % = 
+DIVIDE (
+    -- Numerator: rows where Self Review Completed = "Yes"
+    CALCULATE (
+        COUNTROWS ( PBI_PERF_DASHBOARD ),
+        PBI_PERF_DASHBOARD[Self Review Completed] = "Yes"
+    ),
+    -- Denominator: all rows where
+    -- REVIEW_CYCLE_NAME does NOT contain "without"
+    -- and REVIEW_STATUS is NOT "INACTIVE"
+    CALCULATE (
+        COUNTROWS ( PBI_PERF_DASHBOARD ),
+        NOT CONTAINSSTRING (
+                LOWER ( PBI_PERF_DASHBOARD[REVIEW_CYCLE_NAME] ),
+                "without"
+        ),
+        PBI_PERF_DASHBOARD[REVIEW_STATUS] <> "INACTIVE"
+    )
+)
