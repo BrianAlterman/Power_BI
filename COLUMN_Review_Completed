@@ -1,0 +1,19 @@
+Self Review Completed = 
+VAR CycleNameHasWithout =
+    CONTAINSSTRING (
+        LOWER ( PBI_PERF_DASHBOARD[REVIEW_CYCLE_NAME] ),
+        "without"
+    )
+VAR StatusIsValid =
+    PBI_PERF_DASHBOARD[REVIEW_STATUS] = "MANAGER_REVIEW"
+        || PBI_PERF_DASHBOARD[REVIEW_STATUS] = "SIGNOFF_PENDING"
+        || PBI_PERF_DASHBOARD[REVIEW_STATUS] = "EMPLOYEE_SIGNOFF"
+        || PBI_PERF_DASHBOARD[REVIEW_STATUS] = "MANAGER_SIGNOFF"
+        || PBI_PERF_DASHBOARD[REVIEW_STATUS] = "COMPLETE"
+RETURN
+IF (
+    NOT CycleNameHasWithout
+        && StatusIsValid,
+    "Yes",
+    "No"
+)
