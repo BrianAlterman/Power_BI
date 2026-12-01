@@ -17,3 +17,25 @@ DIVIDE (
         PBI_PERF_DASHBOARD[REVIEW_STATUS] <> "INACTIVE"
     )
 )
+
+_________________________________________________________________
+-- This version will force a zero where there is no value so the field doesn't display a null field in a matrix
+Self Review Completed % :=
+VAR Num =
+    CALCULATE (
+        COUNTROWS ( PBI_PERF_DASHBOARD ),
+        PBI_PERF_DASHBOARD[Self Review Completed] = "Yes"
+    )
+VAR Den =
+    CALCULATE (
+        COUNTROWS ( PBI_PERF_DASHBOARD ),
+        NOT CONTAINSSTRING (
+                LOWER ( PBI_PERF_DASHBOARD[REVIEW_CYCLE_NAME] ),
+                "without"
+        ),
+        PBI_PERF_DASHBOARD[DF_REVIEW_STATUS] <> "INACTIVE"
+    )
+VAR Result =
+    DIVIDE ( Num, Den, 0 )      -- if Den is 0 or BLANK, return 0
+RETURN
+COALESCE ( Result, 0 )          -- if anything still BLANK, force it to 0
