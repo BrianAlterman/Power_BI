@@ -1,0 +1,11 @@
+-- The manager rating field is a VARCHAR field containing either a numerical rating or the value "Not Rated"
+-- This formula averages it when there is a numerical value 
+
+Avg Manager Rating :=
+AVERAGEX (
+    PBI_PERF_DASHBOARD,
+    IFERROR (
+        VALUE ( PBI_PERF_DASHBOARD[MANAGER_PERFORMANCE_RATING_VALUE] ),
+        BLANK ()
+    )
+)
