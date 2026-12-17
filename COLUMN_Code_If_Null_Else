@@ -1,0 +1,2 @@
+Is Current = IF(ISBLANK(HRA_TA_CANDIDATE_HISTORY[STATUS_EFFECTIVE_END]), "Current",
+    "Previous")
