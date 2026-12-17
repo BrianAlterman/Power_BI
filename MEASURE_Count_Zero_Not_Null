@@ -1,0 +1,11 @@
+New CNT =
+ROW (
+    "New Status Count",
+    COALESCE (
+        CALCULATE (
+            COUNTROWS ( 'HRA_TA_CANDIDATE_HISTORY' ),
+            'HRA_TA_CANDIDATE_HISTORY'[SUBMISSION_STATUS] = "New"
+        ),
+        0
+    )
+)
