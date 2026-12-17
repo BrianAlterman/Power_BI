@@ -1,0 +1,17 @@
+-- State derived from location for virtual locations by grabbing a substring
+Cust State =
+IF (
+    LEFT ( HRA_TA_REQUISITIONS[LOCATION], 15 ) = "Virtual Office ",
+    MID ( HRA_TA_REQUISITIONS[LOCATION], 16, 2 ),
+    HRA_TA_REQUISITIONS[STATE]
+)
+
+
+
+-- City coded as virtual based on substring of location where appropriate else city field
+Cust City = 
+IF (
+    LEFT ( HRA_TA_REQUISITIONS[LOCATION], 7 ) = "Virtual",
+    "Virtual",
+    HRA_TA_REQUISITIONS[CITY]
+)
